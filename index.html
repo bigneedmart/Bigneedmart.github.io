@@ -179,7 +179,34 @@ function editDisc(i){let v=prompt("Naya Discount % daalein",products[i].disc);if
 function delProd(i){if(confirm("Pakka hatana hai?")){products.splice(i,1);save();render();renderAdminList();}}
 function changePass(){let v=document.getElementById('newPass').value;if(v){adminPass=v;localStorage.setItem("bnm_pass",v);alert("Password Change Ho Gaya! Naya password yaad rakhein.");}}
 function changeOffer(){let v=document.getElementById('newOffer').value;if(v){offerText=v;localStorage.setItem("bnm_offer",v);render();alert("Offer Update Ho Gaya!");}}
-render();
+render();// PROFILE START
+let profile=JSON.parse(localStorage.getItem('bnm_profile')||'{}');
+function openProfile(){
+let n=prompt("Apna Naam likho:",profile.name||"");
+if(n==null) return;
+let p=prompt("Mobile Number:",profile.phone||"");
+if(p==null) return;
+let a=prompt("Address:",profile.address||"");
+if(a==null) return;
+profile={name:n,phone:p,address:a};
+localStorage.setItem('bnm_profile',JSON.stringify(profile));
+alert("Profile Save ho gaya! "+n);
+updateProfileBtn();
+}
+function updateProfileBtn(){
+let b=document.getElementById('profileBtn');
+if(b) b.innerText=profile.name?("👤 "+profile.name):"👤 Profile";
+}
+setTimeout(()=>{
+let t=document.querySelector('.top');
+if(t && !document.getElementById('profileBtn')){
+let b=document.createElement('div');
+b.id='profileBtn'; b.innerText=profile.name?("👤 "+profile.name):"👤 Profile";
+b.style.cssText="background:#fff;color:#0a8a3a;padding:6px 12px;border-radius:20px;font-weight:bold;cursor:pointer;display:inline-block;margin-top:6px";
+b.onclick=openProfile; t.appendChild(b);
+}
+},500);
+// PROFILE END
 </script>
 </body>
 </html>
