@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - BigNeedMart</title>
+<style>
+body{font-family:Arial;background:#f1f1f1;margin:0;padding:15px}
+h1{text-align:center}
+.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#25D366;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold}
+.del{background:#ff3b30;margin-top:5px}
+img{width:100%;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>BigNeedMart Admin</h1>
+<div class="card">
+<h3>Naya Product Add Karo</h3>
+<input id="name" placeholder="Product ka naam - jaise Aata 5kg">
+<input id="price" type="number" placeholder="Price - jaise 220">
+<input id="img" placeholder="Photo ka link paste karo">
+<textarea id="desc" placeholder="Detail likho"></textarea>
+<button onclick="addP()">ADD PRODUCT</button>
+</div>
+<div id="list"></div>
+<script>
+let products = JSON.parse(localStorage.getItem('bnm_products')||'[]');
+function show(){
+let h='';
+products.forEach((p,i)=>{
+h+=`<div class="card"><img src="${p.img||'https://via.placeholder.com/400'}"><h3>${p.name} - Rs.${p.price}</h3><p>${p.desc||''}</p><button class="del" onclick="delP(${i})">DELETE</button></div>`;
+});
+document.getElementById('list').innerHTML = h || '<p style="text-align:center">Abhi koi product nahi hai</p>';
+}
+function addP(){
+let n=document.getElementById('name').value;
+let pr=document.getElementById('price').value;
+let im=document.getElementById('img').value;
+let d=document.getElementById('desc').value;
+if(!n||!pr){alert('Naam aur Price to daalo bhai!');return;}
+products.push({name:n,price:pr,img:im,desc:d});
+localStorage.setItem('bnm_products',JSON.stringify(products));
+alert('Ho gaya! Product add ho gaya');
+location.reload();
+}
+function delP(i){products.splice(i,1);localStorage.setItem('bnm_products',JSON.stringify(products));show();}
+show();
+</script>
+</body>
+</html>
