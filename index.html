@@ -7,7 +7,7 @@
 <div id="profilePage" class="hidden"><div class="box"><h3>👤 My Account - My Profile</h3><input id="pName" placeholder="Apna Naam"><input id="pPhone" placeholder="Apna Phone Number"><input id="pAddr" placeholder="Pura Address"><input id="pPin" placeholder="Pin Code - Apna Address PIN"><button class="btn" onclick="saveProfile()">Save / Change Profile</button><p id="pMsg" style="color:green"></p></div><div class="box"><h3>📦 My Orders - Dekho / Cancel Karo</h3><div id="myOrders"></div></div></div>
 <div class="nav"><button id="bHome" class="active" onclick="show('homePage',this)">🏠<br>Home</button><button id="bCart" onclick="show('cartPage',this)">🛒<br>Cart (<span id="cCount">0</span>)</button><button id="bCat" onclick="show('catPage',this)">⊞<br>Category</button><button id="bAcc" onclick="show('profilePage',this)">👤<br>Account</button></div>
 <script>
-constconst OWNER_WA = atob("OTE5NDU4MTYzMzk3");
+const OWNER_WA = atob("OTE5NDU4MTYzMzk3");
 let deferredPrompt=null;let isInstalled=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
 if(!isInstalled)document.getElementById('installBar').style.display='block';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!isInstalled)document.getElementById('installBar').style.display='block';});
