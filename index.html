@@ -1,78 +1,147 @@
-<!DOCTYPE html>
-<html>
+.<!DOCTYPE html>
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BigNeedMart</title>
+<title>Big Need Mart</title>
 <style>
-body{font-family:Arial;margin:0;background:#f5f5f5}
-.header{background:#ff6b00;color:#fff;padding:15px;text-align:center;font-size:22px;font-weight:bold}
-.nav{display:flex;background:#fff;position:fixed;bottom:0;width:100%;border-top:1px solid #ddd}
-.nav button{flex:1;padding:12px;border:0;background:#fff;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;padding-bottom:80px}
-.card{background:#fff;padding:10px;border-radius:10px;text-align:center}
-.card img{width:100%;height:110px;object-fit:cover;border-radius:8px}
-.card button{background:#ff6b00;color:#fff;border:0;padding:8px 12px;border-radius:6px;margin-top:5px}
+body{font-family:Arial;margin:0;background:#f5f5f5;padding-bottom:90px}
+.top{background:#0C831F;color:#fff;padding:12px;text-align:center;font-size:22px;font-weight:bold;position:sticky;top:0;z-index:10}
+.top small{font-size:13px;font-weight:normal;display:block}
+.search{padding:10px}
+.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box}
+.cats{display:flex;gap:10px;overflow:auto;padding:0 10px}
+.cat{background:#fff;min-width:70px;text-align:center;padding:10px;border-radius:12px;font-size:13px}
+.sec{padding:10px}
+.card{background:#fff;border-radius:12px;padding:10px;margin-bottom:12px}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.price{font-weight:bold;font-size:18px}
+.add{background:#0C831F;color:#fff;border:0;padding:9px 18px;border-radius:8px;float:right;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
+.bottom button{flex:1;padding:14px;border:0;background:#fff;font-weight:bold}
+.bottom button.on{color:#0C831F}
+#cartPage,#accPage{display:none;padding:10px}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+.orderBtn{background:#25D366;color:#fff;border:0;padding:15px;border-radius:10px;width:100%;font-size:18px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="header">BigNeedMart - Agra</div>
+<div class="top">Big Need Mart<small>Agra me 30 min me Delivery</small></div>
+
 <div id="homePage">
-<input id="search" oninput="render()" placeholder="Search..." style="width:92%;margin:10px;padding:10px;border-radius:8px;border:1px solid #ddd">
-<div class="grid" id="products"></div>
+<div class="search"><input id="search" placeholder="Aata, Chawal, Aloo search karo..." oninput="show()"></div>
+<div class="cats"><div class="cat" onclick="filterCat('')">🏠<br>All</div><div class="cat" onclick="filterCat('Sabzi')">🥦<br>Sabzi</div><div class="cat" onclick="filterCat('Ration')">🛒<br>Ration</div><div class="cat" onclick="filterCat('Fruit')">🍎<br>Fruit</div><div class="cat" onclick="filterCat('Dairy')">🥛<br>Dairy</div></div>
+<div class="sec"><h3>Top Deals For You</h3><div id="list"></div></div>
 </div>
-<div id="cartPage" style="display:none;padding:10px;padding-bottom:80px">
-<h3>Your Cart</h3>
-<div id="cartItems"></div>
-<h3 id="total"></h3>
-<button onclick="checkout()" style="background:green;color:#fff;padding:12px;width:100%;border:0;border-radius:8px">Checkout on WhatsApp</button>
+
+<div id="cartPage">
+<h2>🛒 Mera Cart</h2>
+<div id="cartList"></div>
+<h3 style="background:#fff;padding:12px;border-radius:10px">Apna Detail Bharo</h3>
+<div style="background:#fff;padding:12px;border-radius:12px">
+<input id="cname" placeholder="Apna Naam - jaise Ram Kumar">
+<input id="cphone" placeholder="Apna Mobile Number - 10 digit" type="tel" maxlength="10">
+<textarea id="caddr" placeholder="Pura Address - Ghar no, Gali, Mohalla, Agra"></textarea>
+<input id="cpin" placeholder="Pin Code - jaise 282001" type="tel" maxlength="6">
+<button class="orderBtn" onclick="orderNow()">📲 WhatsApp Pe Order Bhejo</button>
+<p style="text-align:center;font-size:13px;color:#555">Order dabate hi dukaan wale ko WhatsApp pe message jayega</p>
 </div>
-<div class="nav">
-<button onclick="show('home')">🏠<br>Home</button>
-<button onclick="show('cart')">🛒<br>Cart (<span id="cCount">0</span>)</button>
 </div>
+
+<div id="accPage">
+<h2>👤 Meri Profile</h2>
+<div style="background:#fff;padding:15px;border-radius:12px">
+<input id="pname" placeholder="Apna Naam">
+<input id="pphone" placeholder="Mobile Number" type="tel">
+<textarea id="paddr" placeholder="Apna Address"></textarea>
+<input id="ppin" placeholder="Pin Code">
+<button class="orderBtn" style="background:#0C831F" onclick="saveProfile()">Profile Save Karo</button>
+<p id="savedMsg" style="color:green;text-align:center"></p>
+</div>
+</div>
+
+<div class="bottom">
+<button id="b1" class="on" onclick="showPage('home')">🏠 Home</button>
+<button id="b2" onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+<button id="b3" onclick="showPage('acc')">👤 Account</button>
+</div>
+
 <script>
-let products=[
-{name:"Aata 5kg",price:220,img:"https://via.placeholder.com/200"},
-{name:"Chawal 5kg",price:300,img:"https://via.placeholder.com/200"},
-{name:"Dal 1kg",price:140,img:"https://via.placeholder.com/200"},
-{name:"Oil 1L",price:150,img:"https://via.placeholder.com/200"},
-{name:"Chai 250g",price:120,img:"https://via.placeholder.com/200"},
-{name:"Biscuit",price:30,img:"https://via.placeholder.com/200"}
-];
-let cart=[];
-try{ cart=JSON.parse(localStorage.getItem("bigneed_cart"))||[]; }catch(e){ cart=[]; }
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let html="";
-products.forEach((p,i)=>{
-if(p.name.toLowerCase().includes(q)){
-html+='<div class="card"><img src="'+p.img+'"><h4>'+p.name+'</h4><p>Rs '+p.price+'</p><button onclick="add('+i+')">Add to Cart</button></div>';
-}
+let allProducts = JSON.parse(localStorage.getItem('bnm_products')||'[]');
+if(allProducts.length==0){ allProducts=[{name:"Aloo 1kg",price:25,img:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400",desc:"Fresh Aloo",cat:"Sabzi"},{name:"Aata 5kg",price:220,img:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400",desc:"Sharbati Aata",cat:"Ration"}]; }
+let cart = JSON.parse(localStorage.getItem('bnm_cart')||'[]');
+let curCat='';
+function filterCat(c){curCat=c;show();}
+function show(){
+let q=document.getElementById('search').value.toLowerCase();
+let h='';
+allProducts.forEach((p,i)=>{
+if(curCat && p.cat!==curCat) return;
+if(q && !p.name.toLowerCase().includes(q)) return;
+h+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.desc||''}</p><div><span class="price">Rs.${p.price}</span><button class="add" onclick="addToCart(${i})">ADD +</button></div><div style="clear:both"></div></div>`;
 });
-document.getElementById("products").innerHTML=html;
-document.getElementById("cCount").innerText=cart.length;
-let ch=""; let tot=0;
-cart.forEach((c,ci)=>{
-ch+='<div style="background:#fff;padding:10px;margin:5px;border-radius:8px">'+c.name+' - Rs '+c.price+' <button onclick="removeItem('+ci+')">Remove</button></div>';
-tot+=c.price;
-});
-document.getElementById("cartItems").innerHTML=ch||"Cart is empty";
-document.getElementById("total").innerText="Total: Rs "+tot;
+document.getElementById('list').innerHTML=h||'<p>Koi product nahi mila</p>';
+updateCart();
 }
-function add(i){ cart.push(products[i]); localStorage.setItem("bigneed_cart",JSON.stringify(cart)); render(); alert("Added!"); }
-function removeItem(i){ cart.splice(i,1); localStorage.setItem("bigneed_cart",JSON.stringify(cart)); render(); }
-function show(page){
-document.getElementById("homePage").style.display=page=="home"?"block":"none";
-document.getElementById("cartPage").style.display=page=="cart"?"block":"none";
-render();
+function addToCart(i){ cart.push(allProducts[i]); localStorage.setItem('bnm_cart',JSON.stringify(cart)); updateCart(); alert(allProducts[i].name+' Cart me add ho gaya!'); }
+function updateCart(){
+document.getElementById('cartCount').innerText=cart.length;
+let h=''; let total=0;
+cart.forEach((p,i)=>{ total+=Number(p.price); h+=`<div class="card"><b>${p.name}</b> - Rs.${p.price} <button onclick="delCart(${i})" style="float:right;background:red;color:#fff;border:0;border-radius:6px;padding:5px 10px">X</button></div>`; });
+document.getElementById('cartList').innerHTML=h||'<p>Cart khali hai</p>';
+if(cart.length>0) document.getElementById('cartList').innerHTML+=`<div class="card"><b>Total: Rs.${total} + Delivery Free</b></div>`;
 }
-function checkout(){
-let msg="Hello BigNeedMart, I want to order: ";
-cart.forEach(c=>{ msg+=c.name+" Rs "+c.price+", "; });
-window.open("https://wa.me/919458163397?text="+encodeURIComponent(msg));
+function delCart(i){ cart.splice(i,1); localStorage.setItem('bnm_cart',JSON.stringify(cart)); updateCart(); }
+function showPage(p){
+document.getElementById('homePage').style.display=p=='home'?'block':'none';
+document.getElementById('cartPage').style.display=p=='cart'?'block':'none';
+document.getElementById('accPage').style.display=p=='acc'?'block':'none';
+document.getElementById('b1').className=p=='home'?'on':'';
+document.getElementById('b2').className=p=='cart'?'on':'';
+document.getElementById('b3').className=p=='acc'?'on':'';
+if(p=='acc') loadProfile();
+if(p=='cart') loadProfileToCart();
 }
-render();
+function saveProfile(){
+let n=document.getElementById('pname').value;
+let ph=document.getElementById('pphone').value;
+let a=document.getElementById('paddr').value;
+let pin=document.getElementById('ppin').value;
+localStorage.setItem('bnm_user',JSON.stringify({name:n,phone:ph,addr:a,pin:pin}));
+document.getElementById('savedMsg').innerText='Profile Save Ho Gayi Bhai! ✅';
+}
+function loadProfile(){
+let u=JSON.parse(localStorage.getItem('bnm_user')||'{}');
+document.getElementById('pname').value=u.name||'';
+document.getElementById('pphone').value=u.phone||'';
+document.getElementById('paddr').value=u.addr||'';
+document.getElementById('ppin').value=u.pin||'';
+}
+function loadProfileToCart(){
+let u=JSON.parse(localStorage.getItem('bnm_user')||'{}');
+if(u.name) document.getElementById('cname').value=u.name;
+if(u.phone) document.getElementById('cphone').value=u.phone;
+if(u.addr) document.getElementById('caddr').value=u.addr;
+if(u.pin) document.getElementById('cpin').value=u.pin;
+}
+function orderNow(){
+let n=document.getElementById('cname').value;
+let ph=document.getElementById('cphone').value;
+let ad=document.getElementById('caddr').value;
+let pin=document.getElementById('cpin').value;
+if(!n||!ph||!ad||!pin){ alert('Bhai, Naam, Number, Address aur Pin Code sab bharo!'); return; }
+if(ph.length!=10){ alert('Mobile number 10 digit ka daalo!'); return; }
+if(cart.length==0){ alert('Cart khali hai, pehle kuch ADD karo!'); return; }
+localStorage.setItem('bnm_user',JSON.stringify({name:n,phone:ph,addr:ad,pin:pin}));
+let msg="🛒 *NEW ORDER - Big Need Mart*%0A%0A";
+cart.forEach(p=>{ msg+=`▪️ ${p.name} - Rs.${p.price}%0A`; });
+let total=cart.reduce((s,p)=>s+Number(p.price),0);
+msg+=`%0A*Total: Rs.${total}*%0A%0A*Customer Detail:*%0A👤 Naam: ${n}%0A📞 Phone: ${ph}%0A🏠 Address: ${ad}%0A📍 Pin Code: ${pin}`;
+window.open("https://wa.me/919458163397?text="+msg,"_blank");
+cart=[]; localStorage.setItem('bnm_cart',JSON.stringify(cart)); updateCart();
+alert('Order WhatsApp pe chala gaya!');
+}
+show();
 </script>
 </body>
 </html>
