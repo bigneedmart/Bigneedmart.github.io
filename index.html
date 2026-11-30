@@ -1,31 +1,78 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Big Need Mart</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f3f6;padding-bottom:70px}.top{background:#2874f0;color:#fff;padding:12px;position:sticky;top:0;z-index:10}.top h2{margin:0}.top input{width:100%;padding:10px;margin-top:8px;border:0;border-radius:4px}.installBar{background:#ffcc00;text-align:center;padding:10px;font-weight:bold;display:none}.installBar button{background:#000;color:#fff;border:0;padding:8px 16px;border-radius:20px}.banner img{width:100%;height:140px;object-fit:cover}.cats{display:flex;gap:8px;overflow:auto;padding:8px;background:#fff}.cats div{text-align:center;min-width:72px}.cats img{width:55px;height:55px;border-radius:50%;object-fit:cover}.cats p{font-size:11px;margin:4px}.sec{background:#fff;margin:8px;padding:10px;border-radius:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{border:1px solid #eee;border-radius:8px;padding:8px;background:#fff}.card img{width:100%;height:120px;object-fit:cover;border-radius:6px}.card h4{margin:6px 0 2px;font-size:14px}.code{font-size:11px;color:#888}.card p{margin:0;color:#388e3c;font-weight:bold}.card s{color:#888;font-size:12px}.off{color:#fff;background:#388e3c;font-size:11px;padding:2px 5px;border-radius:4px}.card button{width:100%;padding:8px;background:#ff9f00;color:#fff;border:0;border-radius:6px;margin-top:6px;font-weight:bold}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:20}.nav button{flex:1;padding:10px 2px;border:0;background:#fff;font-weight:bold;font-size:13px}.nav button.active{color:#2874f0}.box{background:#fff;margin:10px;padding:14px;border-radius:10px}.box input{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px}.btn{width:100%;padding:12px;background:#2874f0;color:#fff;border:0;border-radius:8px;font-weight:bold}.hidden{display:none}.ord{border:1px solid #ddd;padding:10px;border-radius:8px;margin:8px 0}.catBox{display:flex;align-items:center;gap:10px;background:#fff;margin:8px;padding:10px;border-radius:10px}.catBox img{width:60px;height:60px;border-radius:50%;object-fit:cover}</style></head><body>
-<div class="top"><h2>🛒 Big Need Mart</h2><input id="search" placeholder="Search - Aloo, Mobile, Medicine..." oninput="render()"></div>
-<div id="installBar" class="installBar">📲 INSTALL APP - App me behtar chalega <button onclick="installApp()">INSTALL</button></div>
-<div id="homePage"><div class="banner"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800"></div><div class="cats" id="cats"></div><div class="sec"><h3>🔥 Top Deals For You</h3><div class="grid" id="grid"></div></div></div>
-<div id="cartPage" class="hidden"><div class="box"><h3>🛒 My Cart</h3><div id="cartList"></div><h3 id="total"></h3><button class="btn" style="background:#ff9f00" onclick="checkout()">ORDER KARO - WhatsApp Pe Jayega</button></div></div>
-<div id="catPage" class="hidden"><div class="box"><h3>📂 All Category</h3><p style="font-size:13px">Kisi bhi category pe dabao, uska saman khul jayega</p></div><div id="catList"></div></div>
-<div id="profilePage" class="hidden"><div class="box"><h3>👤 My Account - My Profile</h3><input id="pName" placeholder="Apna Naam"><input id="pPhone" placeholder="Apna Phone Number"><input id="pAddr" placeholder="Pura Address"><input id="pPin" placeholder="Pin Code - Apna Address PIN"><button class="btn" onclick="saveProfile()">Save / Change Profile</button><p id="pMsg" style="color:green"></p></div><div class="box"><h3>📦 My Orders - Dekho / Cancel Karo</h3><div id="myOrders"></div></div></div>
-<div class="nav"><button id="bHome" class="active" onclick="show('homePage',this)">🏠<br>Home</button><button id="bCart" onclick="show('cartPage',this)">🛒<br>Cart (<span id="cCount">0</span>)</button><button id="bCat" onclick="show('catPage',this)">⊞<br>Category</button><button id="bAcc" onclick="show('profilePage',this)">👤<br>Account</button></div>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigNeedMart</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+.header{background:#ff6b00;color:#fff;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.nav{display:flex;background:#fff;position:fixed;bottom:0;width:100%;border-top:1px solid #ddd}
+.nav button{flex:1;padding:12px;border:0;background:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;padding-bottom:80px}
+.card{background:#fff;padding:10px;border-radius:10px;text-align:center}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:8px}
+.card button{background:#ff6b00;color:#fff;border:0;padding:8px 12px;border-radius:6px;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="header">BigNeedMart - Agra</div>
+<div id="homePage">
+<input id="search" oninput="render()" placeholder="Search..." style="width:92%;margin:10px;padding:10px;border-radius:8px;border:1px solid #ddd">
+<div class="grid" id="products"></div>
+</div>
+<div id="cartPage" style="display:none;padding:10px;padding-bottom:80px">
+<h3>Your Cart</h3>
+<div id="cartItems"></div>
+<h3 id="total"></h3>
+<button onclick="checkout()" style="background:green;color:#fff;padding:12px;width:100%;border:0;border-radius:8px">Checkout on WhatsApp</button>
+</div>
+<div class="nav">
+<button onclick="show('home')">🏠<br>Home</button>
+<button onclick="show('cart')">🛒<br>Cart (<span id="cCount">0</span>)</button>
+</div>
 <script>
-const OWNER_WA = atob("OTE5NDU4MTYzMzk3");
-let deferredPrompt=null;let isInstalled=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-if(!isInstalled)document.getElementById('installBar').style.display='block';
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!isInstalled)document.getElementById('installBar').style.display='block';});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBar').style.display='none';});}else alert("Upar 3 dot > Add to Home Screen dabao");}
-let cats=[{n:"Sabzi",img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200"},{n:"Ration",img:"https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=200"},{n:"Fruit",img:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=200"},{n:"Mobile",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200"},{n:"Medicine",img:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=200"},{n:"Mobile Accessories",img:"https://images.unsplash.com/photo-1601524909162-ae8725290836?w=200"},{n:"Mens Wear",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200"},{n:"Womens Wear",img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=200"},{n:"Kids Wear",img:"https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=200"},{n:"Shoes",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200"},{n:"Solar",img:"https://images.unsplash.com/photo-1509391366360-2e959784a276?w=200"},{n:"Electronics",img:"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=200"},{n:"Other",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200"}];
-let curCat="Sabzi";
-let defProds=[{name:"Fresh Vegetables 1kg",code:"SBZ001",price:45,old:60,cat:"Sabzi",img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500"},{name:"Aashirvaad Atta 5kg",code:"RTN001",price:240,old:280,cat:"Ration",img:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=500"},{name:"Smartphone 128GB",code:"MOB001",price:12999,old:15999,cat:"Mobile",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},{name:"Cotton T-Shirt Men",code:"MEN001",price:399,old:799,cat:"Mens Wear",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"}];
-let products=JSON.parse(localStorage.getItem("bnm_products")||"null")||defProds;
-let cart=JSON.parse(localStorage.getItem("bnm_cart")||"[]");
-function saveAll(){localStorage.setItem("bnm_products",JSON.stringify(products));localStorage.setItem("bnm_cart",JSON.stringify(cart));localStorage.setItem("bnm_orders",JSON.stringify(myOrders));}
-function show(id,btn){["homePage","cartPage","catPage","profilePage"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");if(id=="cartPage")renderCart();if(id=="profilePage")loadProfile();if(id=="catPage")renderCats();}
-function renderCats(){document.getElementById("catList").innerHTML=cats.map(c=>`<div class="catBox" onclick="curCat='${c.n}';show('homePage',document.getElementById('bHome'));render()"><img src="${c.img}"><b>${c.n}</b><span style="margin-left:auto">›</span></div>`).join("");}
-function loadProfile(){document.getElementById("pName").value=profile.name||"";document.getElementById("pPhone").value=profile.phone||"";document.getElementById("pAddr").value=profile.addr||"";document.getElementById("pPin").value=profile.pin||"";let o=document.getElementById("myOrders");if(!myOrders.length)o.innerHTML="Abhi koi order nahi hai";else o.innerHTML=myOrders.map((ord,i)=>`<div class="ord"><b>Order ${i+1} - ₹${ord.total}</b><br><small>${ord.items}<br>${ord.date} - ${ord.status}</small><br><button onclick="cancelOrder(${i})" style="background:red;color:#fff;border:0;padding:6px 10px;border-radius:6px;margin-top:5px">Cancel Order</button></div>`).join("");}
-function saveProfile(){profile={name:document.getElementById("pName").value,phone:document.getElementById("pPhone").value,addr:document.getElementById("pAddr").value,pin:document.getElementById("pPin").value};localStorage.setItem("bnm_profile",JSON.stringify(profile));document.getElementById("pMsg").innerText="✅ Profile Save / Change ho gaya!";}
-function cancelOrder(i){if(confirm("Order cancel karna hai?")){myOrders[i].status="❌ Cancelled";saveAll();loadProfile();}}
-function render(){document.getElementById("cats").innerHTML=cats.map(c=>`<div onclick="curCat='${c.n}';render()"><img src="${c.img}"><p>${c.n}</p></div>`).join("");let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>p.cat==curCat&&p.name.toLowerCase().includes(q));if(!list.length)list=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById("grid").innerHTML=list.map(p=>{let off=p.old?Math.round((p.old-p.price)/p.old*100):0;return `<div class="card"><img src="${p.img}"><h4>${p.name}</h4><div class="code">Code: ${p.code||"-"}</div><p>₹${p.price} <s>₹${p.old||p.price}</s> <span class="off">${off}% OFF</span></p><button onclick="addCart(${products.indexOf(p)})">Add to Cart</button></div>`}).join("");document.getElementById("cCount").innerText=cart.length;}
-function addCart(i){cart.push(products[i]);saveAll();render();alert(products[i].name+" Cart me gaya!");}
-function renderCart(){if(!cart.length){document.getElementById("cartList").innerHTML="Cart khaali hai";document.getElementById("total").innerText="";return;}let t=0;document.getElementById("cartList").innerHTML=cart.map((p,i)=>{t+=p.price;return `<p>${p.name} (${p.code||"-"}) - ₹${p.price} <button onclick="cart.splice(${i},1);saveAll();render();renderCart()">❌</button></p>`}).join("");document.getElementById("total").innerText="Total: ₹"+t+" - Sab ek sath jayega";}
-function checkout(){if(!cart.length){alert("Cart khaali hai");return;}if(!profile.name||!profile.phone||!profile.addr){alert("Pehle Account me Naam, Phone, Address bharo");show("profilePage",document.getElementById("bAcc"));return;}let msg="🛒 *NEW ORDER - Big Need Mart*%0A%0A";cart.forEach((p,i)=>msg+=`${i+1}. ${p.name} [Code:${p.code||"-"}] - Rs ${p.price}%0A`);let tot=cart.reduce((a,b)=>a+b.price,0);msg+=`%0A*TOTAL: Rs ${tot}*%0A%0A*Customer:* ${profile.name}%0A*Phone:* ${profile.phone}%0A*Address:* ${profile.addr}%0A*Pin:* ${profile.pin}`;myOrders.push({items:cart.map(p=>p.name).join(", "),total:tot,date:new Date().toLocaleString(),status:"✅ Order Gaya"});saveAll();window.open("https://wa.me/"+OWNER_WA+"?text="+msg,"_blank");cart=[];saveAll();render();renderCart();}
+let products=[
+{name:"Aata 5kg",price:220,img:"https://via.placeholder.com/200"},
+{name:"Chawal 5kg",price:300,img:"https://via.placeholder.com/200"},
+{name:"Dal 1kg",price:140,img:"https://via.placeholder.com/200"},
+{name:"Oil 1L",price:150,img:"https://via.placeholder.com/200"},
+{name:"Chai 250g",price:120,img:"https://via.placeholder.com/200"},
+{name:"Biscuit",price:30,img:"https://via.placeholder.com/200"}
+];
+let cart=[];
+try{ cart=JSON.parse(localStorage.getItem("bigneed_cart"))||[]; }catch(e){ cart=[]; }
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let html="";
+products.forEach((p,i)=>{
+if(p.name.toLowerCase().includes(q)){
+html+='<div class="card"><img src="'+p.img+'"><h4>'+p.name+'</h4><p>Rs '+p.price+'</p><button onclick="add('+i+')">Add to Cart</button></div>';
+}
+});
+document.getElementById("products").innerHTML=html;
+document.getElementById("cCount").innerText=cart.length;
+let ch=""; let tot=0;
+cart.forEach((c,ci)=>{
+ch+='<div style="background:#fff;padding:10px;margin:5px;border-radius:8px">'+c.name+' - Rs '+c.price+' <button onclick="removeItem('+ci+')">Remove</button></div>';
+tot+=c.price;
+});
+document.getElementById("cartItems").innerHTML=ch||"Cart is empty";
+document.getElementById("total").innerText="Total: Rs "+tot;
+}
+function add(i){ cart.push(products[i]); localStorage.setItem("bigneed_cart",JSON.stringify(cart)); render(); alert("Added!"); }
+function removeItem(i){ cart.splice(i,1); localStorage.setItem("bigneed_cart",JSON.stringify(cart)); render(); }
+function show(page){
+document.getElementById("homePage").style.display=page=="home"?"block":"none";
+document.getElementById("cartPage").style.display=page=="cart"?"block":"none";
 render();
-</script></body></html>
+}
+function checkout(){
+let msg="Hello BigNeedMart, I want to order: ";
+cart.forEach(c=>{ msg+=c.name+" Rs "+c.price+", "; });
+window.open("https://wa.me/919999999999?text="+encodeURIComponent(msg));
+}
+render();
+</script>
+</body>
+</html>
